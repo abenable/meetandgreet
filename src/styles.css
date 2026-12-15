@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -8,20 +8,20 @@
   color-scheme: light;
 
   --ink: #141414;
-  --ink-soft: #262626;
-  --ink-muted: #5e5e6b;
-  --ink-faint: #8c8c99;
+  --ink-soft: #242424;
+  --ink-muted: #6a6a6a;
+  --ink-faint: #9a9a9a;
 
-  --canvas: #e6e6ed;
+  --canvas: #f1f1f1;
   --canvas-raised: #ffffff;
-  --canvas-soft: #d5d5e0;
-  --field: #d2d2e0;
-  --hairline-soft: #cfcfdb;
-  --hairline: #bcbccb;
+  --canvas-soft: #e6e6e6;
+  --field: #e2e2e2;
+  --hairline-soft: #ebebeb;
+  --hairline: #d4d4d4;
 
-  --elev-1: 0 1px 3px rgba(14, 14, 22, 0.14), 0 2px 8px rgba(14, 14, 22, 0.08);
-  --elev-2: 0 4px 10px rgba(14, 14, 22, 0.14), 0 12px 28px rgba(14, 14, 22, 0.14);
-  --elev-3: 0 20px 50px rgba(14, 14, 22, 0.3);
+  --elev-1: 0 1px 2px rgba(20, 20, 20, 0.06), 0 2px 6px rgba(20, 20, 20, 0.05);
+  --elev-2: 0 4px 12px rgba(20, 20, 20, 0.08), 0 10px 24px rgba(20, 20, 20, 0.06);
+  --elev-3: 0 16px 40px rgba(20, 20, 20, 0.14);
 
   --on-ink: #ffffff;
 
@@ -39,31 +39,27 @@
   --scrim-strong: rgba(0, 0, 0, 0.72);
   --on-scrim: #ffffff;
 
-  --chrome-bg: rgba(243, 243, 248, 0.88);
-
-  --app-header-h: 65px;
-  --app-nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
-  --app-viewport-h: calc(100dvh - var(--app-header-h) - var(--app-nav-h));
+  --chrome-bg: rgba(241, 241, 241, 0.88);
 }
 
 .dark {
   color-scheme: dark;
 
-  --ink: #fafafa;
-  --ink-soft: #e0e0e0;
+  --ink: #f5f5f5;
+  --ink-soft: #e2e2e2;
   --ink-muted: #8f8f8f;
-  --ink-faint: #616161;
+  --ink-faint: #666666;
 
-  --canvas: #08080a;
-  --canvas-raised: #1e1e25;
-  --canvas-soft: #2b2b35;
-  --field: #33333f;
-  --hairline-soft: #32323e;
-  --hairline: #41414f;
+  --canvas: #0c0c0c;
+  --canvas-raised: #1a1a1a;
+  --canvas-soft: #262626;
+  --field: #2e2e2e;
+  --hairline-soft: #2a2a2a;
+  --hairline: #3a3a3a;
 
-  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.55);
-  --elev-2: 0 4px 14px rgba(0, 0, 0, 0.55);
-  --elev-3: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --elev-2: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --elev-3: 0 16px 40px rgba(0, 0, 0, 0.65);
 
   --on-ink: #0a0a0a;
 
@@ -81,7 +77,7 @@
   --scrim-strong: rgba(0, 0, 0, 0.78);
   --on-scrim: #ffffff;
 
-  --chrome-bg: rgba(16, 16, 21, 0.88);
+  --chrome-bg: rgba(12, 12, 12, 0.88);
 }
 
 :root,
@@ -109,10 +105,14 @@
   --mag-success-bright: var(--success);
   --mag-success-bg: var(--success-soft);
   --mag-success-10: var(--success-soft);
+
+  --app-header-h: 65px;
+  --app-nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
+  --app-viewport-h: calc(100dvh - var(--app-header-h) - var(--app-nav-h));
 }
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -143,8 +143,8 @@
   --radius-media: 16px;
   --radius-card: 24px;
 
-  --text-display: 2.375rem;
-  --text-display--line-height: 1.05;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.02;
   --text-display--font-weight: 650;
 
   --text-h1: 1.9375rem;
@@ -165,7 +165,7 @@
 
   --text-lead: 1.1875rem;
   --text-lead--line-height: 1.4;
-  --text-lead--font-weight: 300;
+  --text-lead--font-weight: 400;
 
   --text-body: 1rem;
   --text-body--line-height: 1.45;
@@ -215,7 +215,7 @@
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 450;
-    letter-spacing: 0;
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 200ms ease, color 200ms ease;
@@ -232,7 +232,8 @@
 
   button {
     transition: background-color 180ms ease, color 180ms ease,
-      border-color 180ms ease, transform 180ms ease, opacity 180ms ease;
+      border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease,
+      opacity 180ms ease;
   }
 
   :focus-visible {
@@ -278,8 +279,8 @@
 
 .chrome-blur {
   background-color: var(--chrome-bg);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
 }
 
 .hairline {
@@ -305,6 +306,44 @@
     var(--scrim) 34%,
     transparent 72%
   );
+}
+
+.atmosphere {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(20, 20, 20, 0.07), transparent 52%),
+    radial-gradient(90% 70% at 100% 110%, rgba(20, 20, 20, 0.05), transparent 48%),
+    linear-gradient(180deg, #f7f7f7 0%, var(--canvas) 55%, #ebebeb 100%);
+}
+
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.11) 0.9px, transparent 0.9px);
+  background-size: 16px 16px;
+  animation: atmosphere-drift 36s linear infinite;
+}
+
+.dark .atmosphere {
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(255, 255, 255, 0.05), transparent 52%),
+    radial-gradient(90% 70% at 100% 110%, rgba(255, 255, 255, 0.03), transparent 48%),
+    linear-gradient(180deg, #141414 0%, var(--canvas) 55%, #0a0a0a 100%);
+}
+
+.dark .atmosphere::before {
+  opacity: 0.2;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 0.9px, transparent 0.9px);
+}
+
+.atmosphere > * {
+  position: relative;
+  z-index: 1;
 }
 
 .pill {
@@ -333,17 +372,32 @@
 }
 
 .rise-in {
-  animation: rise-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+.brand-in {
+  animation: brand-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -372,6 +426,15 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes atmosphere-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 16px 32px;
   }
 }
 

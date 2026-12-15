@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Button, buttonClasses, Skeleton } from '#/components/ui'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Calendar, MapPin, Plus, ArrowRight, Users, Clock, History, LogIn, ListOrdered, X, Star } from 'lucide-react'
+import { MapPin, Plus, ArrowRight, Users, Clock, LogIn, ListOrdered, X } from 'lucide-react'
 import { listEvents, getMyActiveEvent, leaveEvent, joinEvent, getMyWaitlistedEvents, removeFromWaitlist } from '#/server/events'
 import { getSession } from '#/server/auth'
 
@@ -104,7 +104,7 @@ function EventsExplorePage() {
 
   return (
     <div className="page-wrap flex flex-1 flex-col px-4 py-4 pb-nav">
-      <h1 className="mb-6 text-center text-h1 text-ink">Events</h1>
+      <h1 className="mb-6 text-h1 tracking-tight text-ink">Events</h1>
 
       {isLoading ? (
         <div className="space-y-6">
@@ -141,30 +141,30 @@ function EventsExplorePage() {
         <>
           {/* Active Event Hero */}
           {activeEvent ? (
-        <div className="mb-6 rounded-2xl bg-[var(--mag-card)] shadow-sm">
+        <div className="mb-6 overflow-hidden rounded-card bg-canvas-raised shadow-sm">
           <div className="relative">
             {activeEvent.photo ? (
-              <div className="relative h-40 w-full overflow-hidden">
+              <div className="relative h-44 w-full overflow-hidden">
                 <img src={activeEvent.photo} alt={activeEvent.name} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute inset-0 gradient-overlay" />
+                <h2 className="absolute bottom-0 left-0 right-0 p-4 text-h2 text-white">
+                  {activeEvent.name}
+                </h2>
               </div>
             ) : (
-              <div className="flex h-32 w-full items-center justify-center bg-[var(--mag-surface)]">
-                <Calendar className="h-10 w-10 text-[var(--mag-ink-muted)]" />
+              <div className="flex h-28 w-full items-end bg-canvas-soft px-4 pb-4">
+                <h2 className="text-h2 text-ink">{activeEvent.name}</h2>
               </div>
             )}
-            <div className="absolute bottom-0 left-0 right-0 p-4">
-              <span className="mb-1 inline-block rounded-full bg-white px-2 py-0.5 text-xs font-bold text-[var(--mag-ink)] uppercase tracking-wide">Active</span>
-              <h2 className="text-2xl font-bold text-white">{activeEvent.name}</h2>
-            </div>
           </div>
-          <div className="p-3">
-            <p className="text-base text-[var(--mag-ink-soft)]">{activeEvent.description}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[var(--mag-ink-muted)]">
+          <div className="p-4">
+            <p className="text-label text-ink-faint">You are checked in</p>
+            <p className="mt-1 text-body text-ink-muted">{activeEvent.description}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-body-sm text-ink-faint">
               <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{activeEvent.location}</span>
               <span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" />{attendeeCount} people here</span>
               {activeEvent.createdById === session?.user?.id && (
-                <span className="inline-flex items-center gap-1 rounded bg-[var(--mag-surface)] px-1.5 py-0.5 font-mono text-xs font-medium text-[var(--mag-ink-soft)]">Code: {activeEvent.code}</span>
+                <span className="font-mono text-ink-muted">Code: {activeEvent.code}</span>
               )}
             </div>
             <div className="mt-4 space-y-2">
@@ -189,12 +189,9 @@ function EventsExplorePage() {
           </div>
         </div>
       ) : (
-        <div className="mb-6 flex flex-col items-center rounded-2xl border border-dashed border-[var(--mag-line)] bg-[var(--mag-card)] py-10 text-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--mag-surface)]">
-            <Calendar className="h-7 w-7 text-[var(--mag-ink-muted)]" />
-          </div>
-          <h2 className="text-lg font-bold text-[var(--mag-ink)]">No Active Event</h2>
-          <p className="mt-1 max-w-[16rem] text-base text-[var(--mag-ink-soft)]">
+        <div className="mb-6 flex flex-col items-center rounded-card border border-dashed border-hairline bg-canvas-soft py-10 text-center">
+          <h2 className="text-h3 text-ink">No active event</h2>
+          <p className="mt-1 max-w-[16rem] text-body text-ink-muted">
             {hasJoinableEvents
               ? 'Join a live event below to start meeting people nearby.'
               : 'There are no events right now. Create one to get started.'}
@@ -234,26 +231,23 @@ function EventsExplorePage() {
       {/* Waitlisted */}
       {waitlistedEvents.length > 0 && (
         <section className="mb-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--mag-ink)]">Waitlisted</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-medium text-[var(--mag-ink-muted)]"><ListOrdered className="h-3 w-3" />Waiting to start</span>
-          </div>
+          <h3 className="mb-3 text-title text-ink">Waitlisted</h3>
           <div className="space-y-2">
             {waitlistedEvents.map((event) => {
               const count = (event as any)._count?.attendees ?? 0
               return (
-                <div key={event.id} className="rounded-2xl bg-[var(--mag-card)] shadow-sm p-3">
+                <div key={event.id} className="rounded-card bg-canvas-raised p-3 shadow-sm">
                   <div className="flex items-start gap-3">
                     {event.photo && (
-                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-media object-cover" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-semibold text-[var(--mag-ink)]">{event.name}</h4>
-                        <span className="shrink-0 rounded-full bg-[var(--mag-ink)] px-2 py-0.5 text-xs font-bold text-[var(--on-ink)]">Waitlisted</span>
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <h4 className="text-title text-ink">{event.name}</h4>
+                        <span className="text-caption text-ink-faint">Waitlisted</span>
                       </div>
-                      <p className="mt-0.5 text-sm text-[var(--mag-ink-soft)]">{event.description}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--mag-ink-muted)]">
+                      <p className="mt-0.5 text-body-sm text-ink-muted">{event.description}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-caption text-ink-faint">
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{event.location}</span>
                         <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" />{count} attending</span>
                         {event.startsAt && (
@@ -284,32 +278,27 @@ function EventsExplorePage() {
       {/* Current Events */}
       {currentEvents.length > 0 && (
         <section id="current-events" className="mb-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--mag-ink)]">Current Events</h3>
-            <span className="rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--mag-ink)]">Live now</span>
-          </div>
+          <h3 className="mb-3 text-title text-ink">Happening now</h3>
           <div className="space-y-2">
             {currentEvents.map((event) => {
               const count = (event as any)._count?.attendees ?? 0
               const isJoined = activeEvent?.id === event.id
               return (
-                <div key={event.id} className="rounded-2xl bg-[var(--mag-card)] shadow-sm p-3">
+                <div key={event.id} className="rounded-card bg-canvas-raised p-3 shadow-sm">
                   <div className="flex items-start gap-3">
                     {event.photo && (
-                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-media object-cover" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-semibold text-[var(--mag-ink)]">{event.name}</h4>
-                        {isJoined && <span className="shrink-0 rounded-full bg-[var(--mag-ink)] px-2 py-0.5 text-xs font-bold text-[var(--on-ink)]">Joined</span>}
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <h4 className="text-title text-ink">{event.name}</h4>
+                        {isJoined && <span className="text-caption text-ink-faint">Joined</span>}
                         {(event as any).sponsorName && (
-                          <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-bold text-[var(--mag-ink)]">
-                            <Star className="h-3 w-3" /> Sponsored
-                          </span>
+                          <span className="text-caption text-ink-faint">Sponsored</span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-sm text-[var(--mag-ink-soft)]">{event.description}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--mag-ink-muted)]">
+                      <p className="mt-0.5 text-body-sm text-ink-muted">{event.description}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-caption text-ink-faint">
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{event.location}</span>
                         <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" />{count} attending</span>
                       </div>
@@ -345,30 +334,25 @@ function EventsExplorePage() {
       {/* Upcoming Events */}
       {upcomingEvents.length > 0 && (
         <section className="mb-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--mag-ink)]">Upcoming Events</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-medium text-[var(--mag-ink-muted)]"><Clock className="h-3 w-3" />Starting soon</span>
-          </div>
+          <h3 className="mb-3 text-title text-ink">Upcoming</h3>
           <div className="space-y-2">
             {upcomingEvents.map((event) => {
               const count = (event as any)._count?.attendees ?? 0
               return (
-                <div key={event.id} className="rounded-2xl bg-[var(--mag-card)] shadow-sm p-3 opacity-90">
+                <div key={event.id} className="rounded-card bg-canvas-raised p-3 shadow-sm">
                   <div className="flex items-start gap-3">
                     {event.photo && (
-                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-media object-cover" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-semibold text-[var(--mag-ink)]">{event.name}</h4>
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <h4 className="text-title text-ink">{event.name}</h4>
                         {(event as any).sponsorName && (
-                          <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-bold text-[var(--mag-ink)]">
-                            <Star className="h-3 w-3" /> Sponsored
-                          </span>
+                          <span className="text-caption text-ink-faint">Sponsored</span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-sm text-[var(--mag-ink-soft)]">{event.description}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--mag-ink-muted)]">
+                      <p className="mt-0.5 text-body-sm text-ink-muted">{event.description}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-caption text-ink-faint">
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{event.location}</span>
                         <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" />{count} attending</span>
                         {event.startsAt && (
@@ -401,31 +385,26 @@ function EventsExplorePage() {
       {/* History */}
       {pastEvents.length > 0 && (
         <section className="mb-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-bold text-[var(--mag-ink)]">History</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-medium text-[var(--mag-ink-muted)]"><History className="h-3 w-3" />Past events</span>
-          </div>
+          <h3 className="mb-3 text-title text-ink">Past</h3>
           <div className="space-y-2">
             {pastEvents.map((event) => {
               const count = (event as any)._count?.attendees ?? 0
               return (
-                <div key={event.id} className="rounded-2xl bg-[var(--mag-card)] shadow-sm p-3 opacity-70">
+                <div key={event.id} className="rounded-card bg-canvas-raised p-3 shadow-sm opacity-80">
                   <div className="flex items-start gap-3">
                     {event.photo && (
-                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                      <img src={event.photo} alt={event.name} className="h-16 w-16 shrink-0 rounded-media object-cover" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-semibold text-[var(--mag-ink)]">{event.name}</h4>
-                        <span className="shrink-0 rounded-full bg-[var(--mag-ink-muted)]/10 px-2 py-0.5 text-xs font-bold text-[var(--mag-ink-muted)]">Ended</span>
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <h4 className="text-title text-ink">{event.name}</h4>
+                        <span className="text-caption text-ink-faint">Ended</span>
                         {(event as any).sponsorName && (
-                          <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-[var(--mag-surface)] px-2 py-0.5 text-xs font-bold text-[var(--mag-ink)]">
-                            <Star className="h-3 w-3" /> Sponsored
-                          </span>
+                          <span className="text-caption text-ink-faint">Sponsored</span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-sm text-[var(--mag-ink-soft)]">{event.description}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--mag-ink-muted)]">
+                      <p className="mt-0.5 text-body-sm text-ink-muted">{event.description}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-caption text-ink-faint">
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{event.location}</span>
                         <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" />{count} attended</span>
                       </div>

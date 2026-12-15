@@ -41,11 +41,11 @@ export default function Header() {
   }
 
   return (
-    <header className="chrome-blur sticky top-0 z-50 shadow-[0_1px_16px_rgba(14,14,22,0.12)]">
+    <header className="chrome-blur sticky top-0 z-50 shadow-sm">
       <div className="page-wrap flex items-center justify-between py-3">
-        <Link to="/" className="flex items-center gap-1.5 no-underline">
-          <Logo className="h-6 w-auto" />
-          <span className="text-lg font-medium tracking-normal text-[var(--mag-ink)]">Meet & Greet</span>
+        <Link to="/" className="flex items-center gap-2 no-underline">
+          <Logo className="h-7 w-auto" />
+          <span className="text-title tracking-tight text-ink">Meet & Greet</span>
         </Link>
         <div className="flex items-center gap-1">
           {session?.user && (

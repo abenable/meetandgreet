@@ -1,49 +1,61 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { MessageCircle, Shield } from 'lucide-react'
 import Logo from '#/components/Logo'
+import { buttonClasses } from '#/components/ui'
 
 export const Route = createFileRoute('/')({ component: LandingPage })
 
 function LandingPage() {
   return (
-    <main className="page-wrap flex min-h-[80vh] flex-col items-center justify-center px-4 py-12 text-center">
-      <Logo className="rise-in mx-auto mb-6 h-24 w-auto" />
-      <h1 className="rise-in mb-3 text-4xl font-bold tracking-tight text-[var(--mag-ink)]" style={{ animationDelay: '80ms' }}>
-        Meet & Greet
-      </h1>
-      <p className="rise-in mb-8 max-w-sm text-lg text-[var(--mag-ink-soft)]" style={{ animationDelay: '160ms' }}>
-        Discover meaningful connections. Swipe, match, and chat with people who share your vibe.
-      </p>
+    <main className="atmosphere relative flex min-h-[100dvh] flex-col overflow-hidden">
+      <div className="page-wrap relative flex flex-1 flex-col px-4 pb-10 pt-[max(2.5rem,8vh)]">
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center text-left">
+          <Logo className="brand-in mb-8 h-16 w-auto origin-left" />
 
-      <div className="rise-in mb-6 flex items-center gap-6 text-[var(--mag-ink-muted)]" style={{ animationDelay: '240ms' }}>
-        <div className="flex flex-col items-center gap-1">
-          <Shield className="h-5 w-5" />
-          <span className="text-xs">Safe</span>
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <Logo className="h-8 w-auto" />
-          <span className="text-xs">Real</span>
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <MessageCircle className="h-5 w-5" />
-          <span className="text-xs">Fun</span>
-        </div>
-      </div>
+          <h1
+            className="brand-in max-w-[12ch] text-display tracking-tight text-ink sm:text-[3.25rem]"
+            style={{ animationDelay: '70ms' }}
+          >
+            Meet & Greet
+          </h1>
 
-      <div className="rise-in flex w-full max-w-xs flex-col gap-3" style={{ animationDelay: '320ms' }}>
-        <Link
-          to="/login"
-          className="flex items-center justify-center rounded-full bg-[var(--mag-ink)] px-6 py-3.5 text-lg font-semibold !text-[var(--on-ink)] transition hover:opacity-80 active:scale-95 no-underline"
+          <p
+            className="rise-in mt-4 max-w-[22ch] text-lead text-ink-muted"
+            style={{ animationDelay: '160ms' }}
+          >
+            Real people, in real rooms. Match where you already are.
+          </p>
+
+          <div
+            className="rise-in mt-10 flex w-full flex-col gap-3"
+            style={{ animationDelay: '260ms' }}
+          >
+            <Link to="/login" className={buttonClasses({ size: 'lg', block: true })}>
+              Get started
+            </Link>
+            <Link
+              to="/signup"
+              className={buttonClasses({ variant: 'soft', size: 'lg', block: true })}
+            >
+              Create account
+            </Link>
+          </div>
+        </div>
+
+        <p
+          className="rise-in mx-auto mt-10 max-w-sm text-center text-caption text-ink-faint"
+          style={{ animationDelay: '360ms' }}
         >
-          Get started
-        </Link>
+          By continuing, you agree to our{' '}
+          <Link to="/terms" className="underline underline-offset-2">
+            Terms
+          </Link>{' '}
+          and{' '}
+          <Link to="/privacy" className="underline underline-offset-2">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
-
-      <p className="rise-in mt-8 text-sm text-[var(--mag-ink-muted)]" style={{ animationDelay: '400ms' }}>
-        By continuing, you agree to our{' '}
-        <Link to="/terms" className="underline">Terms</Link> and{' '}
-        <Link to="/privacy" className="underline">Privacy Policy</Link>.
-      </p>
     </main>
   )
 }

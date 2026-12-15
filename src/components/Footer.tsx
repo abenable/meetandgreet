@@ -10,15 +10,18 @@ export default function Footer() {
   if (!showFooter) return null
 
   return (
-    <footer className="pb-24 pt-8 border-t border-[var(--mag-line)]">
-      <div className="page-wrap flex flex-col items-center gap-2 text-center text-sm text-[var(--mag-ink-muted)]">
-        <p className="m-0 font-medium text-[var(--mag-ink-soft)]">Meet & Greet — Making connections that matter.</p>
+    <footer className="pb-24 pt-10">
+      <div className="page-wrap flex flex-col items-center gap-2 text-center text-caption text-ink-faint">
+        <p className="m-0 text-body-sm text-ink-muted">Meet & Greet</p>
         <div className="flex items-center gap-3">
-          <Link to="/terms" className="text-[var(--mag-ink-muted)] no-underline transition hover:text-[var(--mag-ink-soft)]">Terms</Link>
-          <span className="text-[var(--mag-line)]">|</span>
-          <Link to="/privacy" className="text-[var(--mag-ink-muted)] no-underline transition hover:text-[var(--mag-ink-soft)]">Privacy</Link>
+          <Link to="/terms" className="text-ink-faint no-underline transition hover:text-ink-muted">
+            Terms
+          </Link>
+          <Link to="/privacy" className="text-ink-faint no-underline transition hover:text-ink-muted">
+            Privacy
+          </Link>
         </div>
-        <p className="m-0 mb-2">&copy; 2026 Meet & Greet Inc. All rights reserved.</p>
+        <p className="m-0 mb-2">&copy; 2026 Meet & Greet Inc.</p>
       </div>
     </footer>
   )

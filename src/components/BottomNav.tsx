@@ -29,7 +29,7 @@ export default function BottomNav() {
   ]
 
   return (
-    <nav className="chrome-blur fixed inset-x-0 bottom-0 z-50 pb-safe shadow-[0_-1px_16px_rgba(14,14,22,0.12)]">
+    <nav className="chrome-blur fixed inset-x-0 bottom-0 z-50 pb-safe shadow-sm">
       <div className="page-wrap flex items-center justify-around py-1">
         {items.map(({ to, label, icon: Icon, badge }) => {
           const active = path === to || path.startsWith(to + '/')

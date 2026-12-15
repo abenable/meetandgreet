@@ -24,46 +24,56 @@ export function AuthLayout({
   const isStep = mode === 'step'
 
   return (
-    <div className="page-wrap flex min-h-[100dvh] flex-col px-4 pt-6 pb-10">
-      {(back || step) && (
-        <div className="mb-6 flex h-10 items-center justify-between">
-          {back ? (
-            <Link
-              to={back.to}
-              search={back.search as never}
-              aria-label={back.label ?? 'Go back'}
-              className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas-soft hover:text-ink"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Link>
-          ) : (
-            <span />
+    <div className="atmosphere flex min-h-[100dvh] flex-col">
+      <div className="page-wrap flex flex-1 flex-col px-4 pt-6 pb-10">
+        {(back || step) && (
+          <div className="mb-6 flex h-10 items-center justify-between">
+            {back ? (
+              <Link
+                to={back.to}
+                search={back.search as never}
+                aria-label={back.label ?? 'Go back'}
+                className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas-soft hover:text-ink"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Link>
+            ) : (
+              <span />
+            )}
+            {step && (
+              <span className="text-label text-ink-faint tabular-nums">
+                Step {step.current} of {step.total}
+              </span>
+            )}
+          </div>
+        )}
+
+        <div
+          className={cn(
+            'mx-auto flex w-full max-w-sm flex-1 flex-col',
+            !isStep && 'justify-center',
           )}
-          {step && (
-            <span className="text-label text-ink-faint tabular-nums">
-              Step {step.current} of {step.total}
-            </span>
+        >
+          <header className={cn('mb-7 rise-in', isStep ? 'text-left' : 'text-center')}>
+            {!isStep && <Logo className="mx-auto mb-5 h-12 w-auto" />}
+            <h1 className={cn('text-ink tracking-tight', isStep ? 'text-h2' : 'text-h1')}>
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="mt-2 text-body-sm text-ink-muted">{subtitle}</p>
+            )}
+          </header>
+
+          <div className="rise-in" style={{ animationDelay: '80ms' }}>
+            {children}
+          </div>
+
+          {footer && (
+            <div className="rise-in mt-8" style={{ animationDelay: '140ms' }}>
+              {footer}
+            </div>
           )}
         </div>
-      )}
-
-      <div
-        className={cn(
-          'mx-auto flex w-full max-w-sm flex-1 flex-col',
-          !isStep && 'justify-center',
-        )}
-      >
-        <header className={cn('mb-7', isStep ? 'text-left' : 'text-center')}>
-          {!isStep && <Logo className="mx-auto mb-5 h-14 w-auto" />}
-          <h1 className={cn('text-ink', isStep ? 'text-h2' : 'text-h1')}>{title}</h1>
-          {subtitle && (
-            <p className="mt-2 text-body-sm text-ink-muted">{subtitle}</p>
-          )}
-        </header>
-
-        {children}
-
-        {footer && <div className="mt-8">{footer}</div>}
       </div>
     </div>
   )

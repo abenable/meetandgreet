@@ -168,6 +168,7 @@ function RootLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   // The wizard is a focused flow — no header, footer or tab bar.
   const isOnboarding = pathname.startsWith('/onboarding')
+  const isLanding = pathname === '/'
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
@@ -268,11 +269,11 @@ function RootLayout() {
   return (
     <WebSocketProvider>
       <ToastProvider>
-        {!isOnboarding && <Header />}
+        {!isOnboarding && !isLanding && <Header />}
         <main className="flex flex-1 flex-col bg-canvas">
           <Outlet />
         </main>
-        {!isOnboarding && (
+        {!isOnboarding && !isLanding && (
           <>
             <Footer />
             <BottomNav />

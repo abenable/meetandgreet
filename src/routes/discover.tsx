@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { X, Heart, MapPin, Users, ArrowRight, Flag, MessageCircle, RotateCcw, Sparkles, UserPlus, UserCheck } from 'lucide-react'
+import { X, Heart, MapPin, ArrowRight, Flag, MessageCircle, RotateCcw, UserPlus, UserCheck } from 'lucide-react'
 import { getMyActiveEvent, reportUser } from '#/server/events'
 import { recordSwipe, getSwipeDeck, rewindLastSwipe } from '#/server/swipes'
 import { startConversation } from '#/server/conversations'
@@ -315,13 +315,12 @@ function DiscoverPage() {
   if (awaitingEventCheckIn) {
     return (
       <div className="page-wrap flex h-[var(--app-viewport-h)] flex-col items-center justify-center px-4 text-center">
-        <Users className="mb-4 h-16 w-16 text-[var(--mag-ink-muted)]" />
-        <h2 className="text-2xl font-bold text-[var(--mag-ink)]">Join an Event First</h2>
-        <p className="mt-2 max-w-xs text-base text-[var(--mag-ink-soft)]">
+        <h2 className="text-h2 text-ink">Join an event first</h2>
+        <p className="mt-2 max-w-xs text-body text-ink-muted">
           Your discovery is set to event-only in Settings. Check into an event to start swiping, or switch back to the global pool.
         </p>
-        <Link to="/events" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--mag-ink)] px-6 py-3 text-base font-bold !text-[var(--on-ink)] no-underline transition hover:opacity-80 active:scale-95">
-          Browse Events <ArrowRight className="h-4 w-4" />
+        <Link to="/events" className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-link text-on-ink no-underline shadow-sm transition hover:opacity-90 active:scale-[0.97]">
+          Browse events <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     )
@@ -338,15 +337,14 @@ function DiscoverPage() {
   if (baseProfiles.length === 0) {
     return (
       <div className="page-wrap flex h-[var(--app-viewport-h)] flex-col items-center justify-center px-4 text-center">
-        <Users className="mb-4 h-16 w-16 text-[var(--mag-ink-muted)]" />
-        <h2 className="text-2xl font-bold text-[var(--mag-ink)]">Nobody Here Yet</h2>
-        <p className="mt-2 max-w-xs text-base text-[var(--mag-ink-soft)]">
+        <h2 className="text-h2 text-ink">Nobody here yet</h2>
+        <p className="mt-2 max-w-xs text-body text-ink-muted">
           {isEventMode
             ? "Other attendees haven't joined, or you've already swiped through everyone in this event."
             : "Nobody new to show right now, or you've already swiped through everyone."}
         </p>
-        <Link to="/events" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--mag-ink)] px-6 py-3 text-base font-bold !text-[var(--on-ink)] no-underline transition hover:opacity-80 active:scale-95">
-          Browse Events <ArrowRight className="h-4 w-4" />
+        <Link to="/events" className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-link text-on-ink no-underline shadow-sm transition hover:opacity-90 active:scale-[0.97]">
+          Browse events <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     )
@@ -417,54 +415,44 @@ function DiscoverPage() {
                 </>
               )}
               <div className="absolute bottom-0 left-0 right-0 px-5 pt-5 pb-20">
-                <h2 className="text-3xl font-bold text-white flex items-center gap-2">
+                <h2 className="flex items-center gap-2 text-h1 text-white">
                   {formatNameWithGender(profile.name, profile.gender)}
                   {profile.verifiedAt && <VerifiedBadge />}
                 </h2>
                 {lastActive && (
-                  <div className="mt-1 flex items-center gap-1.5 text-sm font-medium text-white/80">
+                  <div className="mt-1 flex items-center gap-1.5 text-body-sm font-medium text-white/80">
                     {lastActive.isOnline && (
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
                     )}
                     <span>{lastActive.label}</span>
                   </div>
                 )}
-                {profile.lookingFor && profile.lookingFor.length > 0 && (
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {profile.lookingFor.map((intent) => (
-                      <span
-                        key={intent}
-                        className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-sm"
-                      >
-                        {intent.charAt(0).toUpperCase() + intent.slice(1)}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <div className="mt-1 flex items-center gap-1.5 text-base text-white/80">
-                  <MapPin className="h-4 w-4" />
-                  <span>{profile.location}</span>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-body text-white/80">
+                  {profile.location && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4" />
+                      {profile.location}
+                    </span>
+                  )}
+                  {profile.lookingFor && profile.lookingFor.length > 0 && (
+                    <span>
+                      {profile.lookingFor
+                        .map((intent) => intent.charAt(0).toUpperCase() + intent.slice(1))
+                        .join(' · ')}
+                    </span>
+                  )}
                 </div>
                 {sharedInterests.length > 0 && (
-                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--mag-ink)]/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                    <Sparkles className="h-3 w-3" />
-                    <span>
-                      {sharedInterests.length} thing{sharedInterests.length === 1 ? '' : 's'} in common:{' '}
-                      {sharedInterests.slice(0, 3).join(', ')}
-                    </span>
-                  </div>
+                  <p className="mt-2 text-body-sm text-white/75">
+                    In common: {sharedInterests.slice(0, 3).join(', ')}
+                    {sharedInterests.length > 3 ? '…' : ''}
+                  </p>
                 )}
-                <p className="mt-2 max-w-md text-base leading-relaxed text-white/80">{profile.bio}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {profile.interests.slice(0, 5).map((interest) => (
-                    <span
-                      key={interest}
-                      className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white backdrop-blur-sm"
-                    >
-                      {interest}
-                    </span>
-                  ))}
-                </div>
+                {profile.bio && (
+                  <p className="mt-2 max-w-md text-body leading-relaxed text-white/80">
+                    {profile.bio}
+                  </p>
+                )}
               </div>
               <div className="absolute right-3 top-14 z-10 flex flex-col items-center gap-2">
                 {lastSwipe && (

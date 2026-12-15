@@ -73,7 +73,8 @@ function ProfilePage() {
 
   return (
     <main className="page-wrap py-5 pb-28">
-      <div className="mb-6 flex justify-end">
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-h1 tracking-tight text-ink">Profile</h1>
         <Link
           to="/settings"
           aria-label="Settings"
@@ -85,10 +86,10 @@ function ProfilePage() {
 
       <div className="flex flex-col items-center text-center">
         <Avatar src={photos[0]} alt={profile.name ?? ''} size="xl" priority className="h-24 w-24" />
-        <h1 className="mt-4 flex items-center gap-2 text-h2 text-ink">
+        <h2 className="mt-4 flex items-center gap-2 text-h2 tracking-tight text-ink">
           {profile.name || 'You'}
           {profile.verifiedAt && <BadgeCheck className="h-5 w-5 text-ink" />}
-        </h1>
+        </h2>
         {profile.location && (
           <p className="mt-1 inline-flex items-center gap-1.5 text-body-sm text-ink-muted">
             <MapPin className="h-4 w-4" /> {profile.location}

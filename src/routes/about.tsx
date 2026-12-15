@@ -1,55 +1,40 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Heart, Shield, Zap, Users } from 'lucide-react'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import Logo from '../components/Logo'
 
 export const Route = createFileRoute('/about')({ component: AboutPage })
 
 function AboutPage() {
   return (
-    <main className="page-wrap mx-auto max-w-2xl px-4 py-6 md:px-6 md:py-8 pb-nav">
-      <div className="mb-8 text-center">
-        <div className="mb-4 inline-flex items-center justify-center rounded-full bg-[var(--mag-ink)]">
-          <Logo className="h-16 w-16" />
-        </div>
-        <h1 className="text-center text-2xl font-bold text-[var(--mag-ink)]">About Meet & Greet</h1>
-        <p className="mt-2 text-base text-[var(--mag-ink-soft)]">
-          Making connections that matter.
+    <main className="atmosphere min-h-[70vh]">
+      <div className="page-wrap mx-auto max-w-lg px-4 py-10 pb-nav md:py-14">
+        <Logo className="mb-8 h-12 w-auto" />
+        <h1 className="text-display text-ink">Meet & Greet</h1>
+        <p className="mt-4 max-w-[34ch] text-lead text-ink-muted">
+          A quieter way to meet people who are already in the same place as you.
         </p>
-      </div>
 
-      <div className="space-y-4">
-        {[
-          {
-            icon: Users,
-            title: 'Discover People',
-            desc: 'Browse profiles tailored to your preferences and discover people who share your interests.',
-          },
-          {
-            icon: Zap,
-            title: 'Swipe & Match',
-            desc: 'Express interest with a simple swipe. When the feeling is mutual, it is a match!',
-          },
-          {
-            icon: Heart,
-            title: 'Meaningful Chats',
-            desc: 'Break the ice with contextual prompts and start real conversations.',
-          },
-          {
-            icon: Shield,
-            title: 'Safety First',
-            desc: 'Your safety is our priority. Report, block, and verify with confidence.',
-          },
-        ].map((item) => (
-          <div key={item.title} className="flex gap-4 rounded-2xl bg-[var(--mag-card)] shadow-sm p-3 md:p-4">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-[var(--mag-surface)] text-[var(--mag-ink)]">
-              <item.icon className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-[var(--mag-ink)]">{item.title}</h3>
-              <p className="mt-0.5 text-sm leading-relaxed text-[var(--mag-ink-soft)]">{item.desc}</p>
-            </div>
-          </div>
-        ))}
+        <div className="mt-10 space-y-6 text-body text-ink-soft">
+          <p>
+            Discovery starts with context — an event, a room, a shared night out —
+            not an endless feed of strangers. Swipe when it feels right, match when
+            it is mutual, and talk without the noise.
+          </p>
+          <p>
+            Safety stays close: report, block, and verify so the room stays real.
+          </p>
+        </div>
+
+        <div className="mt-12 flex flex-wrap gap-x-5 gap-y-2 text-body-sm text-ink-muted">
+          <Link to="/safety" className="underline underline-offset-2 hover:text-ink">
+            Safety
+          </Link>
+          <Link to="/terms" className="underline underline-offset-2 hover:text-ink">
+            Terms
+          </Link>
+          <Link to="/privacy" className="underline underline-offset-2 hover:text-ink">
+            Privacy
+          </Link>
+        </div>
       </div>
     </main>
   )
